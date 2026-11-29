@@ -85,4 +85,4 @@ jobs:
         with:
           name: ReservaTuCancha-apk
           path: ReservaTuCancha.apk
-          retention-days: 14
+          retention-days: 3
