@@ -1,0 +1,7 @@
+# Solo para compilar iOS: se copia a la raíz como pubspec_overrides.yaml y saca
+# el código nativo de Firebase, que la app usa únicamente en Android.
+dependency_overrides:
+  firebase_core:
+    path: ios/sin_firebase/firebase_core
+  firebase_messaging:
+    path: ios/sin_firebase/firebase_messaging

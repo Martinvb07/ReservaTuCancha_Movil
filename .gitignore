@@ -46,3 +46,6 @@ app.*.map.json
 
 # Ajustes locales de Claude Code: no van al repo.
 .claude/
+
+# Se copia de ios/sin_firebase solo para compilar iOS.
+/pubspec_overrides.yaml

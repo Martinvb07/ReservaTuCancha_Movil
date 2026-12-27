@@ -2,8 +2,8 @@ name: iOS · TestFlight
 
 # Secrets: APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_KEY_IDENTIFIER,
 # APP_STORE_CONNECT_PRIVATE_KEY, CERTIFICATE_PRIVATE_KEY.
-# Opcionales: SENTRY_DSN y, para el push, FIREBASE_IOS_API_KEY, FIREBASE_IOS_APP_ID,
-# FIREBASE_SENDER_ID y FIREBASE_PROJECT_ID. Sin ellas esa función queda apagada.
+# Opcional: SENTRY_DSN. El push de iPhone va por APNs desde el servidor: aquí no
+# hace falta ninguna clave.
 
 # Solo a mano: nunca se lanza con un push.
 on:
@@ -84,25 +84,26 @@ jobs:
           keychain add-certificates
           xcode-project use-profiles
 
-      # El App ID de Firebase es distinto en iOS y Android: usar aquí el de Android
-      # cerraría la app al abrirla, por eso los secrets son FIREBASE_IOS_*.
+      # Firebase solo se usa en Android, pero Flutter enlaza los plugins en todas las
+      # plataformas y en iOS choca con Google Sign-In (piden versiones distintas de
+      # gtm-session-fetcher). Se cambia por paquetes vacíos con la misma interfaz.
+      - name: Quitar Firebase del build de iOS
+        run: |
+          cp ios/sin_firebase/pubspec_overrides.yaml pubspec_overrides.yaml
+          flutter pub get
+          if jq -e '.plugins.ios[] | select(.name | startswith("firebase"))' .flutter-plugins-dependencies; then
+            echo "::error::Firebase sigue en el build de iOS"
+            exit 1
+          fi
+
       - name: Compilar IPA
         env:
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
-          FIREBASE_API_KEY: ${{ secrets.FIREBASE_IOS_API_KEY }}
-          FIREBASE_APP_ID: ${{ secrets.FIREBASE_IOS_APP_ID }}
-          FIREBASE_SENDER_ID: ${{ secrets.FIREBASE_SENDER_ID }}
-          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
         run: |
-          flutter pub get
           flutter build ipa --release \
             --build-number=${{ github.run_number }} \
             --export-options-plist="$HOME/export_options.plist" \
-            --dart-define=SENTRY_DSN="$SENTRY_DSN" \
-            --dart-define=FIREBASE_API_KEY="$FIREBASE_API_KEY" \
-            --dart-define=FIREBASE_APP_ID="$FIREBASE_APP_ID" \
-            --dart-define=FIREBASE_SENDER_ID="$FIREBASE_SENDER_ID" \
-            --dart-define=FIREBASE_PROJECT_ID="$FIREBASE_PROJECT_ID"
+            --dart-define=SENTRY_DSN="$SENTRY_DSN"
 
       - name: Subir a TestFlight
         env:

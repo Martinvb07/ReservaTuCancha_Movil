@@ -1,0 +1,7 @@
+name: firebase_messaging
+description: Paquete vacio que reemplaza a firebase_messaging en el build de iOS.
+publish_to: none
+version: 0.0.1
+
+environment:
+  sdk: ^3.12.0

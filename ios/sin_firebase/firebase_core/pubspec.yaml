@@ -1,0 +1,7 @@
+name: firebase_core
+description: Paquete vacio que reemplaza a firebase_core en el build de iOS.
+publish_to: none
+version: 0.0.1
+
+environment:
+  sdk: ^3.12.0
