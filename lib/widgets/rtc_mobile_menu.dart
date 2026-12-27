@@ -14,6 +14,7 @@ const userLinks = <(String, String)>[
   ('/', 'Inicio'),
   ('/empresas', 'Canchas'),
   ('/mis-reservas', 'Mis reservas'),
+  ('/alertas', 'Alertas'),
   ('/soporte', 'Soporte'),
 ];
 

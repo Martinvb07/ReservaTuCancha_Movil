@@ -28,6 +28,7 @@ import '../screens/reprogramar_screen.dart';
 import '../screens/resena_screen.dart';
 import '../screens/solicitar_acceso_screen.dart';
 import '../screens/soporte_screen.dart';
+import '../screens/alertas_screen.dart';
 
 /// Las rutas del sitio, con los mismos paths. El observer del Navigator las lee
 /// para saber si estamos en modo negocio (`isBiz`).
@@ -36,6 +37,7 @@ final rtcRoutes = <String, WidgetBuilder>{
   '/empresas': (_) => const CanchasScreen(),
   '/mis-reservas': (_) => const MisReservasScreen(),
   '/soporte': (_) => const SoporteScreen(),
+  '/alertas': (_) => const AlertasScreen(),
   '/para-clubes': (_) => const ParaClubesScreen(),
   '/solicitar-acceso': (_) => const SolicitarAccesoScreen(),
   '/auth/login': (_) => const LoginScreen(),

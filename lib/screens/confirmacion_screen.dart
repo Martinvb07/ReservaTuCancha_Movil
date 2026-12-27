@@ -8,6 +8,7 @@ import '../api/rtc_api.dart';
 import '../app/routes.dart';
 import '../models/booking.dart';
 import '../models/court.dart' show formatCop;
+import 'alertas_screen.dart' show preguntarAvisoVolver;
 import '../models/fechas.dart';
 import '../theme/palette.dart';
 import '../theme/tokens.dart';
@@ -102,6 +103,10 @@ class _ConfirmacionScreenState extends State<ConfirmacionScreen>
         CalificarApp.momentoFeliz();
         // Para "Mi turno" en el inicio, con su QR aunque no haya internet.
         MisTurnos.instance.guardar(booking);
+        // La pregunta de "hace rato no juegas", una vez y sin tapar el festejo.
+        Future.delayed(const Duration(seconds: 3), () {
+          if (mounted) preguntarAvisoVolver(context);
+        });
         return;
       }
       // Sigue pendiente: el webhook no llego todavia.

@@ -62,6 +62,7 @@ class BookingsApi {
     String? notes,
     int semanas = 1,
     String? pushToken,
+    String? deviceId,
   }) async {
     final data = await RtcApi.instance.post(
       '/bookings',
@@ -80,6 +81,8 @@ class BookingsApi {
         if (semanas > 1) 'semanas': semanas,
         // Para avisar la confirmación y el recordatorio en este teléfono.
         'pushToken': ?pushToken,
+        // Para respetar lo que el jugador eligió en Alertas.
+        'deviceId': ?deviceId,
       },
     );
     return Booking.fromJson(data as Map<String, dynamic>);

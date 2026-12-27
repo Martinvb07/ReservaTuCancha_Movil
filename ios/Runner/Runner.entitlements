@@ -10,7 +10,7 @@
 		<string>applinks:reservatucancha.site</string>
 		<string>applinks:www.reservatucancha.site</string>
 	</array>
-	<!-- Notificaciones push (Firebase Cloud Messaging vía APNs). -->
+	<!-- Notificaciones push, directo con Apple (APNs). -->
 	<key>aps-environment</key>
 	<string>production</string>
 </dict>

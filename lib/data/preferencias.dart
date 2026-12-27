@@ -6,6 +6,8 @@
 /// instantaneo.
 library;
 
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -33,6 +35,10 @@ class Preferencias {
   static const _kTelefono = 'rtc.jugador.telefono';
   static const _kFavoritos = 'rtc.favoritos';
   static const _kBienvenida = 'rtc.bienvenidaVista';
+  static const _kDeviceId = 'rtc.deviceId';
+  static const _kRecordatorios = 'rtc.alertas.recordatorios';
+  static const _kPromociones = 'rtc.alertas.promociones';
+  static const _kPromoPreguntada = 'rtc.alertas.promoPreguntada';
 
   SharedPreferences? _prefs;
 
@@ -85,4 +91,44 @@ class Preferencias {
     favoritos.value = nuevo;
     await _prefs?.setStringList(_kFavoritos, nuevo.toList());
   }
+
+  // ─── Alertas ───────────────────────────────────────────────────────────
+
+  /// Identificador de este teléfono para el servidor (el jugador no tiene
+  /// cuenta). Se crea una vez y no cambia mientras la app esté instalada.
+  String get deviceId {
+    final p = _prefs;
+    final guardado = p?.getString(_kDeviceId);
+    if (guardado != null) return guardado;
+    final r = Random.secure();
+    final nuevo = List.generate(
+      32,
+      (_) => r.nextInt(16).toRadixString(16),
+    ).join();
+    p?.setString(_kDeviceId, nuevo);
+    return nuevo;
+  }
+
+  /// Recordatorios 24 y 2 horas antes del turno (encendidos por defecto).
+  bool get recordatorios => _prefs?.getBool(_kRecordatorios) ?? true;
+
+  /// "Hace rato no juegas": apagado hasta que la persona lo active.
+  bool get promociones => _prefs?.getBool(_kPromociones) ?? false;
+
+  Future<void> guardarAlertas({bool? recordatorios, bool? promociones}) async {
+    final p = _prefs;
+    if (p == null) return;
+    if (recordatorios != null) await p.setBool(_kRecordatorios, recordatorios);
+    if (promociones != null) await p.setBool(_kPromociones, promociones);
+  }
+
+  /// La pregunta de "¿te avisamos si hace rato no juegas?" sale una sola vez.
+  bool get promoPreguntada {
+    final p = _prefs;
+    if (p == null) return true;
+    return p.getBool(_kPromoPreguntada) ?? false;
+  }
+
+  Future<void> marcarPromoPreguntada() async =>
+      _prefs?.setBool(_kPromoPreguntada, true);
 }

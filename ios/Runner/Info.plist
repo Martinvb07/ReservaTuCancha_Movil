@@ -89,5 +89,9 @@
 	<string>Para subir fotos de tus canchas y de tu club.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!-- Firebase está solo por Android: en el iPhone no debe interceptar
+	     los avisos (van directo con Apple desde AppDelegate.swift). -->
+	<key>FirebaseAppDelegateProxyEnabled</key>
+	<false/>
 </dict>
 </plist>

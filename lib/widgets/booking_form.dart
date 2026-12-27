@@ -481,6 +481,7 @@ class _BookingFormState extends State<BookingForm> {
         notes: _notas.text,
         // Para avisar en este teléfono la confirmación y el recordatorio.
         pushToken: await PushNotificaciones.instance.pedirPermiso(),
+        deviceId: Preferencias.instance.deviceId,
       );
 
       final checkout = await bookingsApi.initPayment(

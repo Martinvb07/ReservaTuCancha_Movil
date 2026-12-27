@@ -97,6 +97,9 @@ class RtcApi {
   Future<dynamic> patch(String path, {Object? body, bool auth = false}) =>
       _send('PATCH', path, body: body, auth: auth);
 
+  Future<dynamic> put(String path, {Object? body, bool auth = false}) =>
+      _send('PUT', path, body: body, auth: auth);
+
   /// `body` porque una ruta lo pide: `DELETE /courts/:id/photos` lleva la URL
   /// de la foto en el cuerpo (axios lo manda con `{ data: { url } }`).
   Future<dynamic> delete(String path, {Object? body, bool auth = false}) =>
