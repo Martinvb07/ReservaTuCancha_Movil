@@ -14,10 +14,6 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>remote-notification</string>
-	</array>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -85,9 +81,13 @@
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Para mostrarte las canchas más cerca de ti.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Para mostrarte las canchas más cerca de ti y ubicar tu cancha en el mapa.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Para escanear el código QR de las reservas y tomar fotos de tus canchas.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Para subir fotos de tus canchas y de tu club.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>

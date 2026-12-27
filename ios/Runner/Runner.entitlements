@@ -12,6 +12,6 @@
 	</array>
 	<!-- Notificaciones push (Firebase Cloud Messaging vía APNs). -->
 	<key>aps-environment</key>
-	<string>development</string>
+	<string>production</string>
 </dict>
 </plist>
