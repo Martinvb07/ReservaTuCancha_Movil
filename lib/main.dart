@@ -12,6 +12,7 @@ import 'data/preferencias.dart';
 import 'data/push.dart';
 import 'theme/app_theme.dart';
 import 'theme/palette.dart';
+import 'widgets/arranque.dart';
 import 'widgets/aviso_actualizacion.dart';
 import 'widgets/aviso_sin_conexion.dart';
 import 'widgets/bienvenida.dart';
@@ -153,6 +154,8 @@ class RtcApp extends StatelessWidget {
             ),
             const AvisoActualizacion(),
             const _BienvenidaSiHaceFalta(),
+            // La animación de entrada, encima de todo mientras dura.
+            const Arranque(),
           ],
         ),
       ),
